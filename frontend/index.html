@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaKey 2.0 - Consulta de Medicamentos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <h1>PharmaKey 2.0</h1>
+            </div>
+            <p class="subtitle">Consulta Inteligente de Medicamentos</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="medicamento-input" 
+                        placeholder="Digite o nome do medicamento (ex: paracetamol, rivotril, ritalina...)"
+                        autocomplete="off"
+                    >
+                    <button id="search-btn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <span class="suggestion-label">Sugestões:</span>
+                    <div class="suggestions">
+                        <button class="suggestion-btn" data-med="paracetamol">Paracetamol</button>
+                        <button class="suggestion-btn" data-med="amoxicilina">Amoxicilina</button>
+                        <button class="suggestion-btn" data-med="dipirona">Dipirona</button>
+                        <button class="suggestion-btn" data-med="rivotril">Rivotril</button>
+                        <button class="suggestion-btn" data-med="ritalina">Ritalina</button>
+                        <button class="suggestion-btn" data-med="ibuprofeno">Ibuprofeno</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Consultando informações do medicamento...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Medicamento não encontrado</h3>
+            <p id="error-text">Verifique a grafia do nome ou tente outro medicamento.</p>
+        </div>
+
+        <!-- Result Section -->
+        <section id="result-section" class="result-section hidden">
+            <div class="medication-card">
+                <!-- Header do medicamento -->
+                <div class="med-header">
+                    <div class="med-title">
+                        <h2 id="med-nome"></h2>
+                        <span id="med-tipo" class="med-type"></span>
+                    </div>
+                    <div class="med-composition">
+                        <i class="fas fa-flask"></i>
+                        <span id="med-composicao"></span>
+                    </div>
+                </div>
+
+                <!-- Grid de informações -->
+                <div class="med-grid">
+                    <!-- Forma Farmacêutica -->
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-capsules"></i>
+                            <h3>Forma Farmacêutica</h3>
+                        </div>
+                        <div id="med-formas" class="tag-list"></div>
+                    </div>
+
+                    <!-- Laboratórios -->
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-industry"></i>
+                            <h3>Laboratórios</h3>
+                        </div>
+                        <div id="med-laboratorios" class="lab-list"></div>
+                    </div>
+
+                    <!-- Dosagem -->
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-calculator"></i>
+                            <h3>Dosagem</h3>
+                        </div>
+                        <div class="dosage-info">
+                            <p id="med-dosagem"></p>
+                            <small id="med-dosagem-detalhes"></small>
+                        </div>
+                    </div>
+
+                    <!-- Dose Máxima -->
+                    <div class="info-card warning">
+                        <div class="info-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Dose Máxima</h3>
+                        </div>
+                        <div class="dosage-info">
+                            <p id="med-dose-maxima"></p>
+                            <small id="med-dose-maxima-detalhes"></small>
+                        </div>
+                    </div>
+
+                    <!-- Prescrição -->
+                    <div class="info-card prescription">
+                        <div class="info-header">
+                            <i class="fas fa-prescription"></i>
+                            <h3>Prescrição</h3>
+                        </div>
+                        <div class="prescription-info">
+                            <div class="prescription-status">
+                                <span id="med-prescricao-necessaria" class="status-badge"></span>
+                                <span id="med-prescricao-tipo"></span>
+                            </div>
+                            <div class="prescription-details">
+                                <div class="prescription-item">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Cor da receita: <strong id="med-cor-receita"></strong></span>
+                                </div>
+                                <div class="prescription-item">
+                                    <i class="fas fa-copy"></i>
+                                    <span>Número de vias: <strong id="med-numero-vias"></strong></span>
+                                </div>
+                                <div class="prescription-item">
+                                    <i class="fas fa-archive"></i>
+                                    <span>Retenção: <strong id="med-retencao"></strong></span>
+                                </div>
+                            </div>
+                            <p id="med-prescricao-obs" class="prescription-obs"></p>
+                        </div>
+                    </div>
+
+                    <!-- Indicações -->
+                    <div class="info-card success">
+                        <div class="info-header">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Indicações</h3>
+                        </div>
+                        <div id="med-indicacoes" class="tag-list success"></div>
+                    </div>
+
+                    <!-- Contraindicações -->
+                    <div class="info-card danger">
+                        <div class="info-header">
+                            <i class="fas fa-times-circle"></i>
+                            <h3>Contraindicações</h3>
+                        </div>
+                        <div id="med-contraindicacoes" class="tag-list danger"></div>
+                    </div>
+
+                    <!-- Efeitos Colaterais -->
+                    <div class="info-card warning">
+                        <div class="info-header">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Efeitos Colaterais</h3>
+                        </div>
+                        <div id="med-efeitos" class="tag-list warning"></div>
+                    </div>
+                </div>
+
+                <!-- Footer com disclaimer -->
+                <div class="med-footer">
+                    <div class="disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        <p><strong>Importante:</strong> Estas informações são apenas para consulta. Sempre consulte um médico ou farmacêutico antes de usar qualquer medicamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>PharmaKey 2.0 - Desenvolvido com IA Groq | <a href="http://127.0.0.1:8000/docs" target="_blank">API Docs</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
