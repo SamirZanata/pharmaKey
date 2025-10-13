@@ -471,3 +471,6 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 ---
 
 **PharmaKey API 2.0** - Desenvolvido com ❤️ e FastAPI
+
+## 🎯 YOLO Update
+Esta é uma atualização YOLO (You Only Live Once) - implementando melhorias rápidas e eficazes! 🚀
