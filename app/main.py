@@ -2,6 +2,7 @@
 Aplicação principal FastAPI - PharmaKey API 2.0
 API para consulta de informações de medicamentos.
 """
+teste
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
